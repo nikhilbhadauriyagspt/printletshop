@@ -1,39 +1,48 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-
-import {
-    Printer,
-    Droplet,
-    Settings,
-    Zap,
-    Shield,
-    Package,
-    ChevronRight
+import { 
+    Printer, 
+    Droplet, 
+    Settings, 
+    Zap, 
+    Shield, 
+    Package, 
+    Layers, 
+    FileText, 
+    Wrench,
+    ArrowRight
 } from 'lucide-react'
 
-/* Icon mapping based on category name */
-const ICON_MAP = {
-    laser: Printer,
-    ink: Droplet,
-    multi: Settings,
-    fast: Zap,
-    business: Shield,
-    consumable: Package,
+/* Enhanced Icon mapping */
+const getCategoryIcon = (name) => {
+    const n = name.toLowerCase();
+    if (n.includes('ink')) return Droplet;
+    if (n.includes('printer')) return Printer;
+    if (n.includes('paper')) return FileText;
+    if (n.includes('toner')) return Layers;
+    if (n.includes('part') || n.includes('service')) return Wrench;
+    if (n.includes('business')) return Shield;
+    if (n.includes('fast')) return Zap;
+    return Settings;
 }
+
+const generateSlug = (name) => {
+    if (!name) return '';
+    return name.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+};
 
 export default function AllCategories() {
     const [categories, setCategories] = useState([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        document.title = 'All Categories - Modern E-commerce Store'
+        document.title = 'Browse Categories - Modern Workspace'
         fetchCategories()
     }, [])
 
     const fetchCategories = async () => {
         setLoading(true)
-
         const { data, error } = await supabase
             .from('categories')
             .select(`
@@ -45,82 +54,100 @@ export default function AllCategories() {
             .order('name')
 
         if (!error) {
-            setCategories(
-                data.map(cat => ({
+            // Filter out empty categories automatically
+            const activeCategories = data
+                .map(cat => ({
                     ...cat,
                     count: cat.products?.length || 0
                 }))
-            )
+                .filter(cat => cat.count > 0)
+                
+            setCategories(activeCategories)
         }
-
         setLoading(false)
     }
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
-                <div className="inline-block h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-primary-600" />
+            <div className="min-h-screen flex items-center justify-center bg-white">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="w-16 h-16 border-4 border-gray-100 border-t-black rounded-full animate-spin"></div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Loading Collections...</p>
+                </div>
             </div>
         )
     }
 
     return (
-        <div className="bg-white  min-h-screen">
-            <section className="py-12 md:py-16 bg-gray-100 ">
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-                    <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900  mb-4">
-                        Explore All Product Categories
+        <div className="bg-white min-h-screen font-sans selection:bg-brand-orange selection:text-white">
+            
+            {/* Header Section */}
+            <section className="pt-24 pb-12 md:pt-32 md:pb-20 bg-gray-50 border-b border-gray-100">
+                <div className="max-w-[1800px] mx-auto px-6 lg:px-12 text-center">
+                    <span className="inline-block px-4 py-2 rounded-full bg-white border border-gray-200 text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange mb-6 shadow-sm">
+                        Full Inventory
+                    </span>
+                    <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tight mb-6">
+                        Explore Collections
                     </h1>
-                    <p className="text-lg text-gray-600  max-w-2xl mx-auto">
-                        Dive into our extensive range of products, organized to help you find exactly what you need.
+                    <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto font-medium leading-relaxed">
+                        Discover our comprehensive range of professional printing solutions, organized for your convenience.
                     </p>
                 </div>
             </section>
 
-            <section className="py-12 md:py-16">
-                <div className="max-w-7xl mx-auto px-6 lg:px-8">
-                    {/* Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-                        {categories.map(category => {
-                            const key = category.name.toLowerCase()
-                            const Icon =
-                                Object.keys(ICON_MAP).find(k => key.includes(k))
-                                    ? ICON_MAP[Object.keys(ICON_MAP).find(k => key.includes(k))]
-                                    : Package
+            {/* Categories Grid */}
+            <section className="py-20">
+                <div className="max-w-[1800px] mx-auto px-6 lg:px-12">
+                    {categories.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            {categories.map((category) => {
+                                const Icon = getCategoryIcon(category.name);
+                                const slug = generateSlug(category.name);
 
-                            return (
-                                <Link
-                                    key={category.id}
-                                    to={`/shop?category=${encodeURIComponent(category.name)}`}
-                                    className="
-                                        group rounded-xl border border-gray-200 
-                                        bg-white  p-5 text-center
-                                        transition-all duration-200
-                                        hover:shadow-lg hover:-translate-y-1
-                                    "
-                                >
-                                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border bg-gray-50 ">
-                                        <Icon size={26} className="text-gray-700 " />
-                                    </div>
+                                return (
+                                    <Link
+                                        key={category.id}
+                                        to={`/shop/category/${slug}`}
+                                        className="group relative flex flex-col justify-between bg-white rounded-[2.5rem] border border-gray-100 p-10 hover:shadow-2xl hover:border-transparent hover:-translate-y-2 transition-all duration-500 overflow-hidden"
+                                    >
+                                        {/* Background Decoration */}
+                                        <div className="absolute top-0 right-0 w-32 h-32 bg-gray-50 rounded-full blur-[60px] -translate-y-1/2 translate-x-1/2 group-hover:bg-brand-orange/10 transition-colors duration-500"></div>
 
-                                    <h3 className="text-sm font-semibold text-gray-900 ">
-                                        {category.name}
-                                    </h3>
+                                        <div>
+                                            <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-8 text-gray-900 group-hover:bg-black group-hover:text-white transition-all duration-300 shadow-sm">
+                                                <Icon strokeWidth={1.5} className="w-8 h-8" />
+                                            </div>
 
-                                    <p className="mt-1 text-xs text-gray-500  line-clamp-2">
-                                        {category.description || 'Explore products'}
-                                    </p>
+                                            <h3 className="text-2xl font-black text-gray-900 mb-3 tracking-tight group-hover:text-brand-orange transition-colors">
+                                                {category.name}
+                                            </h3>
 
-                                    <span className="mt-3 inline-block rounded-full bg-gray-100  px-4 py-1 text-xs text-gray-600 ">
-                                        {category.count} products
-                                    </span>
-                                </Link>
-                            )
-                        })}
-                    </div>
+                                            <p className="text-gray-500 text-sm font-medium leading-relaxed mb-8 line-clamp-2">
+                                                {category.description || 'Professional grade equipment and supplies for your business needs.'}
+                                            </p>
+                                        </div>
 
-                    {categories.length === 0 && !loading && (
-                        <p className="text-center text-gray-500 mt-8">No categories found.</p>
+                                        <div className="flex items-center justify-between mt-auto pt-8 border-t border-gray-50">
+                                            <span className="text-xs font-black uppercase tracking-widest text-gray-400 group-hover:text-gray-900 transition-colors">
+                                                {category.count} Items
+                                            </span>
+                                            <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-brand-orange group-hover:text-white transition-all duration-300 transform group-hover:rotate-[-45deg]">
+                                                <ArrowRight className="w-5 h-5" />
+                                            </div>
+                                        </div>
+                                    </Link>
+                                )
+                            })}
+                        </div>
+                    ) : (
+                        <div className="text-center py-20">
+                            <div className="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <Package className="w-10 h-10 text-gray-300" />
+                            </div>
+                            <h3 className="text-xl font-black text-gray-900 mb-2">No Collections Found</h3>
+                            <p className="text-gray-500">Check back later for new inventory updates.</p>
+                        </div>
                     )}
                 </div>
             </section>

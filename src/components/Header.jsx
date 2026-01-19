@@ -42,10 +42,11 @@ export default function Header() {
 
   const navLinks = [
     { path: '/', label: 'Home' },
-    { path: '/shop', label: 'Shop' },
     { path: '/about', label: 'About Us' },
-    { path: '/contact', label: 'Contact' },
+    { path: '/shop', label: 'Shop' },
     { path: '/faq', label: 'FAQs' },
+    { path: '/contact', label: 'Contact' },
+
   ]
 
   const isActive = (path) => {
@@ -103,7 +104,7 @@ export default function Header() {
       <AnnouncementBar />
 
       <header className="font-sans w-full relative z-40">
-        
+
         {/* === TOP BAR === */}
         <div className="bg-brand-orange text-white text-xs sm:text-sm py-2">
           <div className="container mx-auto px-4 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
@@ -121,9 +122,9 @@ export default function Header() {
                 </a>
               )}
             </div>
-            
+
             <div className="flex items-center gap-4">
-               {/* Social links removed */}
+              {/* Social links removed */}
             </div>
           </div>
         </div>
@@ -132,7 +133,7 @@ export default function Header() {
         <div className="bg-white py-6 border-b border-gray-100">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="flex items-center justify-between gap-4 lg:gap-12">
-              
+
               {/* Logo */}
               <Link to="/" className="flex-shrink-0">
                 {settings.brand_logo ? (
@@ -153,15 +154,15 @@ export default function Header() {
 
               {/* Search Bar (Hidden on Mobile) */}
               <div className="hidden lg:block flex-1 max-w-2xl">
-                <SearchBar 
-                  placeholder="Search for products, categories..." 
+                <SearchBar
+                  placeholder="Search for products, categories..."
                   className="w-full"
                 />
               </div>
 
               {/* Actions */}
               <div className="flex items-center gap-2 sm:gap-6 flex-shrink-0">
-                
+
                 {/* Wishlist */}
                 <Link to="/wishlist" className="hidden sm:flex flex-col items-center group relative">
                   <div className="relative p-2">
@@ -176,7 +177,7 @@ export default function Header() {
                 </Link>
 
                 {/* Cart */}
-                <button 
+                <button
                   onClick={() => setIsCartOpen(true)}
                   className="flex flex-col items-center group relative"
                 >
@@ -193,7 +194,7 @@ export default function Header() {
 
                 {/* Account */}
                 <div className="relative" ref={profileRef}>
-                  <button 
+                  <button
                     onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
                     className="hidden sm:flex flex-col items-center group"
                   >
@@ -208,7 +209,7 @@ export default function Header() {
                     </div>
                   </button>
 
-                   {/* Dropdown */}
+                  {/* Dropdown */}
                   {profileDropdownOpen && (
                     <div className="absolute right-0 top-full mt-2 w-60 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200">
                       {user ? (
@@ -217,27 +218,27 @@ export default function Header() {
                             <p className="text-sm font-bold text-gray-900 truncate">{user.email}</p>
                             <p className="text-xs text-brand-orange font-bold uppercase mt-0.5">Active Member</p>
                           </div>
-                          
+
                           {isAdmin && (
-                            <Link 
-                              to="/admin/dashboard" 
+                            <Link
+                              to="/admin/dashboard"
                               onClick={() => setProfileDropdownOpen(false)}
                               className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-orange transition-colors"
                             >
                               <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
                             </Link>
                           )}
-                          
+
                           <Link to="/profile" onClick={() => setProfileDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-orange transition-colors">
                             <User className="w-4 h-4" /> My Profile
                           </Link>
                           <Link to="/orders" onClick={() => setProfileDropdownOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-brand-orange transition-colors">
                             <ShoppingCart className="w-4 h-4" /> My Orders
                           </Link>
-                          
+
                           <div className="border-t border-gray-100 mt-2 pt-2">
-                            <button 
-                              onClick={() => { signOut(); setProfileDropdownOpen(false) }} 
+                            <button
+                              onClick={() => { signOut(); setProfileDropdownOpen(false) }}
                               className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
                             >
                               <LogOut className="w-4 h-4" /> Sign Out
@@ -274,11 +275,11 @@ export default function Header() {
         <div className="bg-gray-900 text-white hidden lg:block sticky top-0 z-40 shadow-md">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="flex items-center justify-between h-14">
-              
+
               <div className="flex items-center h-full">
                 {/* Categories Dropdown */}
                 <div className="relative h-full" ref={categoriesRef}>
-                  <button 
+                  <button
                     onClick={() => setCategoriesOpen(!categoriesOpen)}
                     className={`
                       flex items-center gap-3 h-full px-6 font-bold uppercase tracking-wider text-sm bg-brand-orange hover:bg-teal-700 transition-colors
@@ -302,10 +303,10 @@ export default function Header() {
                           {cat.name}
                         </Link>
                       ))}
-                      <Link 
-                         to="/shop" 
-                         onClick={() => setCategoriesOpen(false)}
-                         className="block px-6 py-3 text-sm font-bold text-brand-orange hover:bg-gray-50 border-t border-gray-100"
+                      <Link
+                        to="/shop"
+                        onClick={() => setCategoriesOpen(false)}
+                        className="block px-6 py-3 text-sm font-bold text-brand-orange hover:bg-gray-50 border-t border-gray-100"
                       >
                         View All Products &rarr;
                       </Link>
@@ -349,18 +350,18 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           {/* Backdrop */}
-          <div 
+          <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
             onClick={() => setMobileMenuOpen(false)}
           />
-          
+
           {/* Drawer */}
           <div className="absolute top-0 left-0 bottom-0 w-[85%] max-w-sm bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300">
-            
+
             {/* Drawer Header */}
             <div className="p-5 bg-gray-900 text-white flex items-center justify-between">
               <span className="font-black text-xl tracking-tighter uppercase">Menu</span>
-              <button 
+              <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2 hover:bg-white/10 rounded-full transition-colors"
               >
@@ -370,7 +371,7 @@ export default function Header() {
 
             {/* Scrollable Content */}
             <div className="flex-1 overflow-y-auto py-4">
-              
+
               {/* Mobile Search */}
               <div className="px-5 mb-6">
                 <SearchBar placeholder="Search products..." className="w-full shadow-sm" />
@@ -399,26 +400,26 @@ export default function Header() {
 
               {/* Categories Section */}
               <div className="px-6">
-                 <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Categories</h3>
-                 <div className="space-y-1">
-                   {categories.map((cat, idx) => (
-                     <Link
-                        key={idx}
-                        to={`/shop/category/${cat.slug || generateSlug(cat.name)}`}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block py-2 text-sm font-medium text-gray-600 hover:text-brand-orange transition-colors"
-                     >
-                       {cat.name}
-                     </Link>
-                   ))}
-                   <Link 
-                     to="/shop"
-                     onClick={() => setMobileMenuOpen(false)}
-                     className="block py-2 text-sm font-bold text-brand-orange mt-2"
-                   >
-                     View All Products
-                   </Link>
-                 </div>
+                <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Categories</h3>
+                <div className="space-y-1">
+                  {categories.map((cat, idx) => (
+                    <Link
+                      key={idx}
+                      to={`/shop/category/${cat.slug || generateSlug(cat.name)}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block py-2 text-sm font-medium text-gray-600 hover:text-brand-orange transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                  <Link
+                    to="/shop"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-2 text-sm font-bold text-brand-orange mt-2"
+                  >
+                    View All Products
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -428,14 +429,14 @@ export default function Header() {
                 <div className="space-y-3">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 bg-brand-orange text-white rounded-full flex items-center justify-center font-bold">
-                       {user.email[0].toUpperCase()}
+                      {user.email[0].toUpperCase()}
                     </div>
                     <div className="overflow-hidden">
                       <p className="text-sm font-bold text-gray-900 truncate">{user.email}</p>
                       <Link to="/profile" onClick={() => setMobileMenuOpen(false)} className="text-xs text-gray-500 hover:text-brand-orange">View Profile</Link>
                     </div>
                   </div>
-                  <button 
+                  <button
                     onClick={() => { signOut(); setMobileMenuOpen(false) }}
                     className="w-full py-2 bg-white border border-gray-300 text-gray-700 font-bold text-sm uppercase rounded hover:bg-gray-100 transition-colors"
                   >
@@ -449,7 +450,7 @@ export default function Header() {
                 </div>
               )}
             </div>
-            
+
           </div>
         </div>
       )}

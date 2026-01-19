@@ -77,7 +77,7 @@ export default function Home() {
       setFeaturedProducts(featured || [])
       setInkProducts(ink || [])
       setPrinterProducts(printers || [])
-      setCategories(catsData || [])
+      setCategories(catsData?.filter(cat => cat.products?.[0]?.count > 0) || [])
     } catch (error) {
       console.error('Error fetching data:', error)
     } finally {
