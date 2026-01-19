@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cartrix.shop/sitemap.xml
+Sitemap: https://printlet.shop/sitemap.xml

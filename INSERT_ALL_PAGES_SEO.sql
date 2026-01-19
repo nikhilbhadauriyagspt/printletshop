@@ -5,8 +5,8 @@ DO $$
 DECLARE 
     v_website_id uuid;
 BEGIN
-    -- 1. Find the website ID for cartrix.shop
-    SELECT id INTO v_website_id FROM public.websites WHERE domain_name ILIKE '%cartrix.shop%' LIMIT 1;
+    -- 1. Find the website ID for printlet.shop
+    SELECT id INTO v_website_id FROM public.websites WHERE domain_name ILIKE '%printlet.shop%' LIMIT 1;
 
     IF v_website_id IS NOT NULL THEN
         
@@ -14,9 +14,9 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'contact', 
-            'Contact Cartrix Support | Customer Service & Sales Inquiry', 
-            'Get in touch with Cartrix. 24/7 expert support for printer selection, technical issues, and order tracking. Call or email us today.',
-            'printer support number, contact office supplies store, customer service cartrix, technical support'
+            'Contact Printlet Support | Customer Service & Sales Inquiry', 
+            'Get in touch with Printlet. 24/7 expert support for printer selection, technical issues, and order tracking. Call or email us today.',
+            'printer support number, contact office supplies store, customer service printlet, technical support'
         )
         ON CONFLICT (website_id, entity_type, entity_id) DO UPDATE SET 
             meta_title = EXCLUDED.meta_title, meta_description = EXCLUDED.meta_description, meta_keywords = EXCLUDED.meta_keywords;
@@ -25,9 +25,9 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'faq', 
-            'Frequently Asked Questions | Shipping, Returns & Warranty - Cartrix', 
-            'Find answers to common questions about shipping, returns, warranty, and product compatibility. Cartrix Help Center.',
-            'shipping policy, return policy printer, warranty information, cartrix help, faqs'
+            'Frequently Asked Questions | Shipping, Returns & Warranty - Printlet', 
+            'Find answers to common questions about shipping, returns, warranty, and product compatibility. Printlet Help Center.',
+            'shipping policy, return policy printer, warranty information, printlet help, faqs'
         )
         ON CONFLICT (website_id, entity_type, entity_id) DO UPDATE SET 
             meta_title = EXCLUDED.meta_title, meta_description = EXCLUDED.meta_description, meta_keywords = EXCLUDED.meta_keywords;
@@ -47,7 +47,7 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'cart', 
-            'Your Shopping Cart | Cartrix', 
+            'Your Shopping Cart | Printlet', 
             'Review your selected office supplies and proceed to secure checkout. Free shipping available on qualifying orders.',
             'shopping cart, checkout, buy printer ink, basket'
         )
@@ -58,7 +58,7 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'checkout', 
-            'Secure Checkout - Complete Your Purchase | Cartrix', 
+            'Secure Checkout - Complete Your Purchase | Printlet', 
             'Fast and secure checkout. We accept major credit cards and PayPal. Guaranteed safe transaction with SSL encryption.',
             'secure payment, buy now, order completion, safe checkout'
         )
@@ -69,7 +69,7 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'login', 
-            'Customer Login | Access Your Cartrix Account', 
+            'Customer Login | Access Your Printlet Account', 
             'Sign in to track orders, manage addresses, and view purchase history. Access your professional workspace dashboard.',
             'login, account access, order tracking, sign in'
         )
@@ -80,8 +80,8 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'signup', 
-            'Create Account | Join Cartrix for Exclusive Deals', 
-            'Register today for faster checkout, exclusive member discounts, and detailed order tracking. Join the Cartrix community.',
+            'Create Account | Join Printlet for Exclusive Deals', 
+            'Register today for faster checkout, exclusive member discounts, and detailed order tracking. Join the Printlet community.',
             'register, sign up, create account, member benefits, new user'
         )
         ON CONFLICT (website_id, entity_type, entity_id) DO UPDATE SET 
@@ -91,7 +91,7 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'wishlist', 
-            'My Wishlist | Saved Products - Cartrix', 
+            'My Wishlist | Saved Products - Printlet', 
             'View your saved printers and supplies. Keep track of products you want to purchase later or monitor for price drops.',
             'wishlist, saved items, favorite products, save for later'
         )
@@ -102,7 +102,7 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'orders', 
-            'Order History | Track Your Shipments - Cartrix', 
+            'Order History | Track Your Shipments - Printlet', 
             'View your past orders, download invoices, and track current shipments in real-time.',
             'order history, tracking, invoices, past purchases, shipment status'
         )
@@ -113,8 +113,8 @@ BEGIN
         INSERT INTO public.seo_metadata (website_id, entity_type, entity_id, meta_title, meta_description, meta_keywords)
         VALUES (
             v_website_id, 'page', 'profile', 
-            'My Profile | Manage Account Settings - Cartrix', 
-            'Update your personal information, shipping addresses, and password. Manage your Cartrix account preferences.',
+            'My Profile | Manage Account Settings - Printlet', 
+            'Update your personal information, shipping addresses, and password. Manage your Printlet account preferences.',
             'account settings, profile management, change password, user details'
         )
         ON CONFLICT (website_id, entity_type, entity_id) DO UPDATE SET 
@@ -122,6 +122,6 @@ BEGIN
 
         RAISE NOTICE 'SEO Data successfully updated for ALL pages for website ID: %', v_website_id;
     ELSE
-        RAISE NOTICE 'Website with domain cartrix.shop not found. Please check your websites table.';
+        RAISE NOTICE 'Website with domain printlet.shop not found. Please check your websites table.';
     END IF;
 END $$;

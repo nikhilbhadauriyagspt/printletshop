@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
-  Mail, Phone, MapPin, ArrowUpRight, ShieldCheck, CreditCard
+  Mail, Phone, MapPin, ArrowRight, ArrowUp
 } from 'lucide-react'
 import { useSiteSettings } from '../contexts/SiteSettingsContext'
 
@@ -8,145 +8,118 @@ export default function Footer() {
   const { settings } = useSiteSettings()
   const currentYear = new Date().getFullYear()
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const sections = [
     {
-      title: "Solutions",
+      title: "Explore",
       links: [
         { to: '/shop', label: 'All Products' },
-        { to: '/shop/category/756dd52d-442e-407d-9a5c-7324499bf14b', label: 'Inkjet Printers' },
-        { to: '/shop', label: 'Laser Printers' },
-        { to: '/shop', label: 'Eco-Friendly Ink' },
-        { to: '/shop', label: 'Business Series' },
+        { to: '/categories', label: 'Collections' },
+        { to: '/about', label: 'Our Story' },
       ]
     },
     {
-      title: "Support",
+      title: "Customer Care",
       links: [
-        { to: '/faq', label: 'Help Center' },
         { to: '/contact', label: 'Contact Us' },
-        { to: '/about', label: 'Warranty Info' },
-        { to: '/shop', label: 'Order Status' },
+        { to: '/faq', label: 'FAQs' },
+        { to: '/orders', label: 'Track Order' },
       ]
     },
     {
-      title: "Policies",
+      title: "Legal",
       links: [
         { to: '/policy/privacy-policy', label: 'Privacy Policy' },
-        { to: '/policy/terms-conditions', label: 'Terms & Conditions' },
-        { to: '/policy/shipping-cancellation', label: 'Shipping & Cancellation' },
-        { to: '/policy/refund-policy', label: 'Returns & Refunds' },
-      ]
-    },
-    {
-      title: "Company",
-      links: [
-        { to: '/about', label: 'Our Story' },
-        { to: '/categories', label: 'Categories' },
-        { to: '/contact', label: 'Store Locator' },
+        { to: '/policy/terms-conditions', label: 'Terms of Service' },
+        { to: '/policy/shipping-cancellation', label: 'Shipping Policy' },
+        { to: '/policy/refund-policy', label: 'Refund Policy' },
       ]
     }
   ]
 
   return (
-    <footer className="bg-gray-50 border-t border-gray-100 font-sans pt-24">
-      <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12">
+    <footer className="bg-gray-950 text-white font-sans relative overflow-hidden pt-24 pb-12">
 
-        {/* Top Section: Brand & Navigation */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 pb-20">
+      {/* Background Watermark */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full text-center pointer-events-none select-none opacity-[0.03]">
+        <span className="text-[20vw] font-black leading-none tracking-tighter uppercase whitespace-nowrap">
+          {settings.brand_name || 'STORE'}
+        </span>
+      </div>
 
-          {/* Brand Info */}
+      <div className="max-w-[1800px] mx-auto px-6 lg:px-12 relative z-10">
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-24 border-b border-white/10 pb-20">
+
+          {/* Brand Column */}
           <div className="lg:col-span-4 space-y-8">
             <Link to="/" className="inline-block">
               {settings.brand_logo ? (
-                <img src={settings.brand_logo} alt="Logo" className="h-24 w-auto" />
+                <img src={settings.brand_logo} alt="Logo" className="h-16 w-auto brightness-0 invert" />
               ) : (
-                <div className="flex flex-col leading-none">
-                  <span className="text-2xl font-black tracking-tighter uppercase text-gray-900">
-                    {settings.brand_name || 'PRINTER'}
-                    <span className="text-brand-orange">.</span>
-                  </span>
-                </div>
+                <span className="text-3xl font-black tracking-tighter uppercase text-white">
+                  {settings.brand_name || 'STORE'}<span className="text-brand-orange">.</span>
+                </span>
               )}
             </Link>
-            <p className="text-gray-500 text-lg leading-relaxed max-w-sm font-medium">
-              Revolutionizing the way you print. We provide high-performance solutions for modern creators and enterprises.
+            <p className="text-gray-400 text-lg leading-relaxed max-w-sm font-medium">
+              Elevating your workspace with premium technology. Designed for performance, built for longevity.
             </p>
           </div>
 
-          {/* Nav Links */}
-          <div className="lg:col-span-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
-              {sections.map((section) => (
-                <div key={section.title} className="space-y-6">
-                  <h4 className="text-sm font-black uppercase tracking-widest text-gray-900">
-                    {section.title}
-                  </h4>
-                  <ul className="space-y-4">
-                    {section.links.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          to={link.to}
-                          className="text-gray-500 hover:text-brand-orange font-medium text-sm transition-colors flex items-center group"
-                        >
-                          {link.label}
-                          <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 -translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+          {/* Links Columns */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+            {sections.map((section) => (
+              <div key={section.title}>
+                <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 mb-8">{section.title}</h4>
+                <ul className="space-y-6">
+                  {section.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={link.to}
+                        className="group flex items-center gap-2 text-lg font-bold text-white hover:text-brand-orange transition-colors"
+                      >
+                        <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Middle Section: Contact Info Cards */}
-        {(() => {
-          const contactItems = [
-            { icon: MapPin, label: "Our Studio", value: settings.address },
-            { icon: Phone, label: "Call Support", value: settings.contact_phone },
-            { icon: Mail, label: "Email Us", value: settings.contact_email },
-          ].filter(item => item.value);
-
-          if (contactItems.length === 0) return null;
-
-          return (
-            <div className={`grid grid-cols-1 ${contactItems.length === 1 ? 'md:grid-cols-1' :
-              contactItems.length === 2 ? 'md:grid-cols-2' :
-                'md:grid-cols-3'
-              } gap-6 py-12 border-y border-gray-200`}>
-              {contactItems.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-5 p-6 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <div className="w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center text-brand-orange">
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{item.label}</p>
-                    <p className="text-sm font-bold text-gray-900">{item.value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          );
-        })()}
-
         {/* Bottom Section */}
-        <div className="py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-col md:flex-row items-center gap-6">
-            <div className="flex items-center gap-3 text-gray-400 font-medium text-xs uppercase tracking-widest">
-              <ShieldCheck className="w-4 h-4 text-green-500" />
-              <span>Secure & encrypted transactions</span>
-            </div>
-            <div className="flex items-center gap-3 text-gray-400 font-medium text-xs uppercase tracking-widest border-l border-gray-200 pl-0 md:pl-6">
-              <CreditCard className="w-4 h-4 text-blue-500" />
-              <span>We accept <span className="text-blue-600 font-bold italic">PayPal</span></span>
-            </div>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex flex-col gap-1">
+            <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">
+              &copy; {currentYear} {settings.brand_name}. All rights reserved.
+            </p>
+            <p className="text-[10px] font-medium text-gray-600">
+              Subsidiary of PrimeFix Solutions LLC.
+            </p>
           </div>
 
-          <div className="flex items-center gap-8">
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest text-center md:text-right">
-              &copy; {currentYear} {settings.brand_name || 'Printer Pro'}. subsidiary of PrimeFix Solutions LLC. Built for Performance.
-            </p>
+          <div className="flex items-center gap-6">
+            {/* Payment Icons (Simulated) */}
+            <div className="flex gap-3 opacity-50 grayscale hover:grayscale-0 transition-all">
+              <div className="h-8 w-12 bg-white/10 rounded-md"></div>
+              <div className="h-8 w-12 bg-white/10 rounded-md"></div>
+              <div className="h-8 w-12 bg-white/10 rounded-md"></div>
+            </div>
+
+            {/* Back to Top */}
+            <button
+              onClick={scrollToTop}
+              className="group flex items-center gap-2 px-6 py-3 bg-white/5 rounded-full hover:bg-brand-orange hover:text-white transition-all ml-4"
+            >
+              <span className="text-xs font-bold uppercase tracking-widest">Top</span>
+              <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform" />
+            </button>
           </div>
         </div>
 

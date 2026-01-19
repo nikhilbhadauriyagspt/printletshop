@@ -20,7 +20,7 @@ if (!supabaseUrl || !supabaseKey) {
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey)
-const DOMAIN = 'https://cartrix.shop'
+const DOMAIN = 'https://printlet.shop'
 
 async function generateSitemap() {
   console.log('🚀 Generating Sitemap for', DOMAIN)

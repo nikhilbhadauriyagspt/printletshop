@@ -19,10 +19,14 @@ import {
   Calendar
 } from 'lucide-react'
 import { formatImageUrl } from '../utils/formatUrl'
+import { useSiteSettings } from '../contexts/SiteSettingsContext'
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable'
 
 export default function Orders() {
   const { user } = useAuth()
   const { websiteId } = useWebsite()
+  const { settings } = useSiteSettings()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -33,6 +37,83 @@ export default function Orders() {
       fetchOrders()
     }
   }, [user, websiteId])
+
+  const downloadInvoice = (order) => {
+    const doc = new jsPDF()
+    const brandName = settings.brand_name || 'Printlet'
+    
+    // Header
+    doc.setFontSize(20)
+    doc.setTextColor(40)
+    doc.text(brandName.toUpperCase(), 14, 22)
+    
+    doc.setFontSize(10)
+    doc.setTextColor(100)
+    doc.text('INVOICE', 196, 22, { align: 'right' })
+    
+    // Line
+    doc.setDrawColor(200)
+    doc.line(14, 28, 196, 28)
+    
+    // Order Info
+    doc.setFontSize(10)
+    doc.setTextColor(40)
+    doc.setFont(undefined, 'bold')
+    doc.text('Order Reference:', 14, 40)
+    doc.setFont(undefined, 'normal')
+    doc.text(`#${order.id.slice(0, 8).toUpperCase()}`, 45, 40)
+    
+    doc.setFont(undefined, 'bold')
+    doc.text('Order Date:', 14, 46)
+    doc.setFont(undefined, 'normal')
+    doc.text(new Date(order.created_at).toLocaleDateString(), 45, 46)
+    
+    // Bill To
+    doc.setFontSize(12)
+    doc.setFont(undefined, 'bold')
+    doc.text('Bill To:', 14, 60)
+    
+    doc.setFontSize(10)
+    doc.setFont(undefined, 'normal')
+    const addr = order.shipping_address || {}
+    doc.text(addr.fullName || '', 14, 66)
+    doc.text(addr.address || '', 14, 71)
+    doc.text(`${addr.city || ''}, ${addr.state || ''} ${addr.zipCode || ''}`, 14, 76)
+    doc.text(addr.country || '', 14, 81)
+    
+    // Items Table
+    const tableRows = order.order_items.map(item => [
+      item.products?.name || 'Workspace Tool',
+      `$${parseFloat(item.price).toFixed(2)}`,
+      item.quantity,
+      `$${(parseFloat(item.price) * item.quantity).toFixed(2)}`
+    ])
+    
+    autoTable(doc, {
+      startY: 90,
+      head: [['Item Description', 'Price', 'Quantity', 'Total']],
+      body: tableRows,
+      theme: 'striped',
+      headStyles: { fillColor: [0, 0, 0] },
+      styles: { fontSize: 9 }
+    })
+    
+    const finalY = doc.lastAutoTable.finalY + 10
+    
+    // Summary
+    doc.setFontSize(10)
+    doc.setFont(undefined, 'bold')
+    doc.text('Grand Total:', 140, finalY)
+    doc.text(`$${parseFloat(order.total_amount).toFixed(2)}`, 196, finalY, { align: 'right' })
+    
+    // Footer
+    doc.setFontSize(8)
+    doc.setTextColor(150)
+    doc.text(`Thank you for choosing ${brandName}.`, 14, finalY + 20)
+    doc.text('For any queries, contact support@printlet.shop', 14, finalY + 25)
+    
+    doc.save(`Invoice-${order.id.slice(0, 8).toUpperCase()}.pdf`)
+  }
 
   const fetchOrders = async () => {
     try {
@@ -269,7 +350,10 @@ export default function Orders() {
 
                 {/* Footer Action */}
                 <div className="px-8 md:px-12 py-6 bg-[#F9FAFB] group-hover:bg-brand-orange/5 transition-colors duration-700 flex items-center justify-end">
-                  <button className="flex items-center gap-2 text-[10px] font-black text-gray-400 uppercase tracking-widest group-hover:text-brand-orange transition-colors">
+                  <button 
+                    onClick={() => downloadInvoice(order)}
+                    className="flex items-center gap-2 text-[10px] font-black text-gray-400 uppercase tracking-widest group-hover:text-brand-orange transition-colors"
+                  >
                     Download Invoice <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>

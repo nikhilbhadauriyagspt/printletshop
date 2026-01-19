@@ -11,11 +11,8 @@ import {
   Truck, 
   ShieldCheck, 
   MapPin, 
-  Package, 
   ChevronRight, 
   ArrowLeft,
-  Sparkles,
-  ShoppingBag,
   CheckCircle2,
   Info
 } from 'lucide-react'

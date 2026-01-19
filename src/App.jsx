@@ -22,6 +22,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
 import OrderSuccess from './pages/OrderSuccess'
+import OrderDetail from './pages/OrderDetail'
 import Contact from './pages/Contact'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -138,6 +139,7 @@ function App() {
                       <Route path="/cart" element={<Cart />} />
                       <Route path="/checkout" element={<Checkout />} />
                       <Route path="/orders" element={<Orders />} />
+                      <Route path="/orders/:id" element={<OrderDetail />} />
                       <Route path="/wishlist" element={<Wishlist />} />
                       <Route path="/order-success" element={<OrderSuccess />} />
                       <Route path="/contact" element={<Contact />} />

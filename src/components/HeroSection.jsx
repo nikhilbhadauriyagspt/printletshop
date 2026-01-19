@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { formatImageUrl } from '../utils/formatUrl';
 import { Link } from 'react-router-dom';
@@ -9,6 +9,14 @@ const HeroSection = () => {
   const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const autoRotateRef = useRef(null);
+
+  const HEADLINES = [
+    "REDEFINE \nPERFORMANCE",
+    "UNLEASH \nCREATIVITY",
+    "ULTIMATE \nPRECISION",
+    "FUTURE OF \nPRINTING",
+    "MASTER \nYOUR CRAFT"
+  ];
 
   useEffect(() => {
     fetchHeroProducts();
@@ -22,9 +30,11 @@ const HeroSection = () => {
 
   const startAutoRotate = () => {
     stopAutoRotate();
-    autoRotateRef.current = setInterval(() => {
-      handleNext();
-    }, 5000);
+    if (products.length > 1) {
+      autoRotateRef.current = setInterval(() => {
+        handleNext();
+      }, 5000);
+    }
   };
 
   const stopAutoRotate = () => {
@@ -37,11 +47,10 @@ const HeroSection = () => {
         .from('products')
         .select('*')
         .order('price', { ascending: false })
-        .limit(10);
+        .limit(5);
 
       if (error) throw error;
       setProducts(data || []);
-      setActiveIndex(Math.floor((data?.length || 0) / 2));
     } catch (error) {
       console.error('Error fetching hero products:', error);
     } finally {
@@ -53,159 +62,95 @@ const HeroSection = () => {
     setActiveIndex((prev) => (prev + 1) % products.length);
   };
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + products.length) % products.length);
-  };
+  if (loading) {
+    return <div className="h-[600px] bg-gray-50 animate-pulse" />;
+  }
 
-  const getSlideStyles = (index) => {
-    const total = products.length;
-    let diff = (index - activeIndex + total + total / 2) % total - total / 2;
+  if (products.length === 0) return null;
 
-    // Normalize diff
-    if (diff < -Math.floor(total / 2)) diff += total;
-    if (diff > Math.floor(total / 2)) diff -= total;
-
-    const isCenter = diff === 0;
-    const isLeft = diff === -1;
-    const isRight = diff === 1;
-
-    let zIndex = 0;
-    let opacity = 0;
-    let transform = 'translateX(0) scale(0.5)';
-    let pointerEvents = 'none';
-
-    if (isCenter) {
-      zIndex = 30;
-      opacity = 1;
-      transform = 'translateX(0) scale(1)';
-      pointerEvents = 'auto';
-    } else if (isLeft) {
-      zIndex = 20;
-      opacity = 1;
-      // Increased offset to 150%
-      transform = 'translateX(-150%) scale(1)';
-    } else if (isRight) {
-      zIndex = 20;
-      opacity = 1;
-      // Increased offset to 150%
-      transform = 'translateX(150%) scale(1)';
-    } else {
-      opacity = 0;
-      zIndex = 10;
-      if (diff < 0) transform = 'translateX(-150%) scale(0.5)';
-      else transform = 'translateX(150%) scale(0.5)';
-    }
-
-    return { zIndex, opacity, transform, pointerEvents, isCenter };
-  };
+  const product = products[activeIndex];
 
   return (
-    <section className="relative w-full bg-white overflow-hidden py-10 lg:py-16 font-sans selection:bg-gray-900 selection:text-white">
+    <section className="relative w-full bg-[#F9FAFB] overflow-hidden font-sans py-12 lg:py-20">
+      
+      {/* Soft Background Accents */}
+      <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-brand-orange/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-100/50 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="container mx-auto px-4 mb-8 text-center relative z-10">
-        <h1 className="text-3xl md:text-7xl font-bold  !leading-[85px] text-gray-900 mb-4">
-          Everything You Need <br className="hidden sm:block" />
-          for a <span className="text-gray-400">Modern Workspace</span>
-        </h1>
-        {/* <p className="text-base md:text-lg text-gray-500 max-w-xl mx-auto font-medium leading-relaxed">
-          Upgrade your office with our premium selection of high-performance printing solutions.
-        </p> */}
-      </div>
+      <div className="container mx-auto px-6 lg:px-12 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          {/* Left Content - Text */}
+          <div key={`text-${activeIndex}`} className="flex flex-col items-start gap-6 lg:gap-8 order-2 lg:order-1 lg:col-span-7 animate-in slide-in-from-left-10 fade-in duration-700 fill-mode-both">
+            
+            <div>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange mb-6">
+                New Collection
+              </span>
+              
+              {/* DYNAMIC HEADLINE */}
+              <h1 className="text-4xl lg:text-7xl font-black text-gray-900 leading-[0.95] mb-6 tracking-tighter whitespace-pre-line">
+                {HEADLINES[activeIndex % HEADLINES.length]}
+              </h1>
+              
+              <p className="text-lg lg:text-xl text-gray-500 leading-relaxed mb-10 max-w-xl font-medium">
+                {product.description?.slice(0, 150)}... Designed for those who appreciate precision and elegance.
+              </p>
 
-      <div className="relative w-full max-w-[1800] mx-auto h-[500px] flex items-center justify-center">
-        {loading ? (
-          <div className="flex items-center justify-center">
-            <Loader2 className="w-10 h-10 text-gray-900 animate-spin" />
-          </div>
-        ) : (
-          <div className="relative w-full h-full flex items-center justify-center">
-
-            {/* DYNAMIC PRODUCTS CONTAINER */}
-            <div className="relative w-[400px] h-full flex flex-col items-center justify-center perspective-1000 z-20">
-              {/* Image Slider Area */}
-              <div className="relative w-full h-[350px] flex items-center justify-center">
-                {products.map((product, index) => {
-                  const { zIndex, opacity, transform, pointerEvents, isCenter } = getSlideStyles(index);
-
-                  return (
-                    <div
-                      key={product.id}
-                      className="absolute top-0 left-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] flex flex-col items-center justify-center"
-                      style={{
-                        zIndex,
-                        opacity,
-                        transform,
-                        pointerEvents
-                      }}
-                    >
-                      <Link
-                        to={`/shop/${product.id}`}
-                        className="relative flex items-center justify-center w-full h-full"
-                        onClick={(e) => !isCenter && e.preventDefault()}
-                      >
-                        {/* Image Wrapper */}
-                        <div className={`
-                                                          relative flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]
-                                                          ${isCenter
-                            ? 'w-[380px] h-[300px] bg-transparent' // Center: Reduced height, transparent, visible overflow
-                            : 'w-[280px] h-[280px] rounded-full bg-gray-100 overflow-hidden grayscale-[0.5] opacity-80' // Side: Circle, Gray BG, Clipped
-                          }
-                                                      `}>
-                          <img
-                            src={formatImageUrl(product.image_url)}
-                            alt={product.name}
-                            className={`
-                                                  object-contain transition-all duration-700
-                                                  ${isCenter
-                                ? 'w-full h-full mix-blend-multiply scale-100'
-                                : 'w-[80%] h-[80%] mix-blend-multiply hover:scale-110'
-                              }
-                                                `}
-                          />
-                        </div>
-                      </Link>
-                    </div>
-                  );
-                })}
+              <div className="flex items-center gap-8">
+                <Link
+                  to={`/shop/${product.id}`}
+                  className="px-10 py-4 bg-gray-900 text-white rounded-full font-bold text-xs uppercase tracking-widest hover:bg-brand-orange transition-all hover:-translate-y-1"
+                >
+                  Shop Now
+                </Link>
+                <div className="flex flex-col">
+                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Price</span>
+                  <span className="text-2xl font-black text-gray-900 leading-none">
+                    ${parseFloat(product.price).toFixed(2)}
+                  </span>
+                </div>
               </div>
+            </div>
 
-              {/* FIXED CONTENT AREA (Updates based on activeIndex) */}
-              <div className="mt-8 text-center w-full px-4 min-h-[160px]">
-                {products[activeIndex] && (
-                  <div className="animate-in fade-in duration-500">
-                    <h3 className="text-xl font-medium text-gray-900 mb-1">
-                      {products[activeIndex].name}
-                    </h3>
-                    <p className="text-lg font-medium text-gray-500 mb-4">
-                      ${parseFloat(products[activeIndex].price).toFixed(2)}
-                    </p>
-                    <Link 
-                      to={`/shop/${products[activeIndex].id}`}
-                      className="inline-block px-8 py-2.5 bg-gray-900 text-white rounded-full font-bold hover:bg-black transition-all hover:scale-105"
-                    >
-                      Shop Now
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              {/* Navigation Buttons - Flanking the center 400px box */}
-              <button
-                onClick={() => { handlePrev(); stopAutoRotate(); }}
-                className="absolute -left-40 top-[35%] -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/90 border border-gray-100 flex items-center justify-center text-gray-900"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-
-              <button
-                onClick={() => { handleNext(); stopAutoRotate(); }}
-                className="absolute -right-40 top-[35%] -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/90 border border-gray-100 flex items-center justify-center text-gray-900"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
+            {/* Navigation Dots */}
+            <div className="flex items-center gap-3 mt-12">
+              {products.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${ 
+                    idx === activeIndex ? 'w-12 bg-brand-orange' : 'w-2 bg-gray-300 hover:bg-gray-400'
+                  }`}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
             </div>
           </div>
-        )}
+
+          {/* Right Content - Image */}
+          <div key={`img-${activeIndex}`} className="relative order-1 lg:order-2 lg:col-span-5 flex items-center justify-center h-[400px] lg:h-[550px] animate-in slide-in-from-right-10 fade-in duration-700 fill-mode-both">
+            {/* White Soft Card Background (No Shadow) */}
+            <div className="absolute inset-0 bg-white rounded-[3rem] border border-gray-100/50" />
+            
+            {/* Product Image */}
+            <div className="relative z-10 w-full h-full p-8 lg:p-12 flex items-center justify-center">
+              <img
+                src={formatImageUrl(product.image_url)}
+                alt={product.name}
+                className="w-full h-full object-contain mix-blend-multiply hover:scale-105 transition-transform duration-700 pt-10"
+              />
+
+              {/* PRODUCT NAME OVERLAY (Glassmorphism - TOP) */}
+              <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[90%] backdrop-blur-md bg-white/60 border border-white/60 p-4 rounded-2xl text-center">
+                <h3 className="text-sm lg:text-base font-black text-gray-900 uppercase tracking-widest leading-tight line-clamp-1">
+                  {product.name}
+                </h3>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
   );

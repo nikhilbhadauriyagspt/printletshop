@@ -1,4 +1,4 @@
--- Migration to add FAQs for Cartrix.shop
+-- Migration to add FAQs for Printlet.shop
 -- Website ID: df707bc1-f8fd-44fc-856b-fa6bb12f41a7
 
 DELETE FROM faqs WHERE website_id = 'df707bc1-f8fd-44fc-856b-fa6bb12f41a7';
@@ -22,7 +22,7 @@ VALUES
 ),
 (
   'What is your return policy?', 
-  'We offer a 30-day return policy for most items. Products must be in their original condition and packaging. Please contact support@cartrix.shop to initiate a return.',
+  'We offer a 30-day return policy for most items. Products must be in their original condition and packaging. Please contact support@printlet.shop to initiate a return.',
   4, true, 'df707bc1-f8fd-44fc-856b-fa6bb12f41a7'
 ),
 (

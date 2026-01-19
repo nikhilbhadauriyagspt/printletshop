@@ -1,9 +1,7 @@
 import { useEffect } from 'react'
 import {
-  Target, Eye, Gem, Shield, Zap, Heart, CheckCircle, Users,
-  Package, Truck, Smile, ShieldCheck, Award, Globe,
-  History, Sparkles, Coffee, HeartHandshake, ArrowRight,
-  MoveDown, Star, Leaf, Fingerprint, Compass
+  Target, Globe, Zap, Heart, Award, ArrowRight,
+  MoveRight, CheckCircle2, Users, Rocket
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../contexts/SiteSettingsContext'
@@ -19,235 +17,165 @@ export default function About() {
   return (
     <div className="bg-white font-sans text-gray-900 overflow-x-hidden selection:bg-brand-orange selection:text-white">
       
-      {/* 1. Soft Minimal Hero */}
-      <section className="relative pt-24 pb-12 lg:pt-32 lg:pb-16 bg-[#F9FAFB]">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-gray-100 text-brand-orange text-[10px] font-bold uppercase tracking-[0.2em] mb-6 animate-fade-in shadow-sm">
-              <Sparkles className="w-3 h-3" />
-              Our Journey
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900 mb-6 tracking-tight leading-[1] animate-slide-up">
-              Redefining the <br />
-              <span className="text-gray-400">Modern Workspace.</span>
-            </h1>
-            <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed mb-8 animate-slide-up delay-100">
-              We believe that the tools you use should be as inspired as the work you create. 
-              Since 2010, we've been bridge the gap between technology and creativity.
-            </p>
-            <div className="animate-bounce-slow">
-              <MoveDown className="w-6 h-6 text-gray-300" />
-            </div>
+      {/* 1. Cinematic Hero - Split Layout */}
+      <section className="relative min-h-[90vh] flex flex-col lg:flex-row">
+        {/* Left: Text Content */}
+        <div className="w-full lg:w-1/2 bg-white flex flex-col justify-center px-8 lg:px-20 py-20 z-10">
+          <span className="text-brand-orange font-bold text-xs uppercase tracking-[0.3em] mb-6 block animate-fade-in">
+            Est. 2010
+          </span>
+          <h1 className="text-6xl md:text-8xl font-black text-gray-900 tracking-tighter leading-[0.9] mb-10 animate-slide-up">
+            WE BUILD <br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-pink-600">
+              FUTURE
+            </span> <br/>
+            WORKSPACES.
+          </h1>
+          <p className="text-xl text-gray-500 font-medium leading-relaxed max-w-md mb-12 animate-slide-up delay-100">
+            We are a collective of engineers, designers, and dreamers dedicated to revolutionizing how the world prints and creates.
+          </p>
+          <div className="flex items-center gap-4 animate-slide-up delay-200">
+            <Link to="/contact" className="px-10 py-4 bg-black text-white rounded-full font-bold uppercase tracking-widest hover:bg-brand-orange transition-all">
+              Join Our Journey
+            </Link>
+            <div className="w-16 h-[1px] bg-gray-200"></div>
+            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Scroll</span>
           </div>
+        </div>
+
+        {/* Right: Full Bleed Image */}
+        <div className="w-full lg:w-1/2 relative h-[50vh] lg:h-auto overflow-hidden">
+          <img 
+            src="assets/about/aboutus.png" 
+            alt="Modern Office" 
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[20s] hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-black/10"></div>
         </div>
       </section>
 
-      {/* 2. Soft Vision Section */}
-      <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            <div className="relative group">
-              <div className="relative rounded-[3rem] overflow-hidden aspect-[4/5] shadow-2xl">
-                <img 
-                  src="assets/about/aboutus.png" 
-                  alt="Our Vision" 
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
-                />
-              </div>
-              {/* Floating Badge */}
-              <div className="absolute -bottom-8 -right-8 w-40 h-40 bg-white rounded-[2.5rem] p-8 shadow-xl border border-gray-50 flex flex-col justify-center animate-float">
-                <div className="text-3xl font-black text-brand-orange mb-1">15+</div>
-                <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-tight">Years of Innovation</div>
-              </div>
+      {/* 2. The Manifesto - Big Typography */}
+      <section className="py-32 bg-black text-white relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-6 relative z-10">
+          <div className="grid lg:grid-cols-12 gap-16">
+            <div className="lg:col-span-4">
+              <span className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mb-6">
+                <Target className="w-5 h-5 text-brand-orange" />
+              </span>
+              <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400">Our Manifesto</h3>
             </div>
-
-            <div className="space-y-10">
-              <div className="space-y-4">
-                <span className="text-brand-orange font-bold text-xs uppercase tracking-[0.3em] block">The Vision</span>
-                <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight">
-                  Where technology <br />meets human touch.
-                </h2>
-              </div>
-              
-              <p className="text-gray-500 text-lg leading-relaxed font-medium">
-                Our story didn't start in a boardroom; it started with a simple question: 
-                Why is high-end printing technology so inaccessible to the creative individual? 
-                We set out to change that, one pixel and one drop of ink at a time.
+            <div className="lg:col-span-8">
+              <p className="text-3xl md:text-5xl font-bold leading-tight">
+                "We believe that <span className="text-brand-orange">great tools</span> are invisible. 
+                They shouldn't get in your way; they should propel you forward. 
+                Our mission is to remove the friction between your idea and its realization."
               </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6">
-                <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-brand-orange">
-                    <Fingerprint className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-bold text-gray-900">Unique Approach</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">Tailored solutions for every unique workspace need.</p>
+              <div className="mt-12 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-white/10 overflow-hidden">
+                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Founder" className="w-full h-full object-cover" />
                 </div>
-                <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-blue-500">
-                    <Leaf className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-bold text-gray-900">Sustainable Future</h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">Committed to eco-friendly printing and reduced waste.</p>
+                <div>
+                  <p className="text-sm font-bold text-white">Alex Morgan</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Founder & CEO</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        {/* Background Noise */}
+        <div className="absolute inset-0 opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
       </section>
 
-      {/* 3. Soft Stats - Clean & Airy */}
-      <section className="py-20 bg-[#F9FAFB] border-y border-gray-100">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
-            {[
-              { label: 'Products Delivered', value: '120k+', suffix: 'units' },
-              { label: 'Happy Creators', value: '45k+', suffix: 'users' },
-              { label: 'Support Team', value: '24/7', suffix: 'always' },
-              { label: 'Global Offices', value: '12', suffix: 'cities' }
-            ].map((stat, i) => (
-              <div key={i} className="space-y-2">
-                <div className="text-4xl md:text-5xl font-black text-gray-900 tracking-tighter">{stat.value}</div>
-                <div className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em]">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Core Values - Large Soft Cards */}
-      <section className="py-24 lg:py-32">
+      {/* 3. The "Bento" Grid - Culture & Values */}
+      <section className="py-32 bg-[#F9FAFB]">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">Our Core Values</h2>
-            <p className="text-gray-500 font-medium">The principles that guide every decision we make.</p>
+            <span className="text-brand-orange font-bold text-xs uppercase tracking-widest">Why We Exist</span>
+            <h2 className="text-4xl md:text-6xl font-black text-gray-900 mt-4 tracking-tight">Built Different.</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { 
-                icon: Compass, 
-                title: "Curated Excellence", 
-                desc: "We don't just sell everything; we sell the right things. Every product in our catalog is hand-picked and tested.",
-                bg: "bg-blue-50",
-                color: "text-blue-600"
-              },
-              { 
-                icon: Heart, 
-                title: "Customer First", 
-                desc: "Your success is our success. Our support team consists of experts, not just representatives.",
-                bg: "bg-red-50",
-                color: "text-red-600"
-              },
-              { 
-                icon: Zap, 
-                title: "Constant Innovation", 
-                desc: "The world of printing never stops evolving, and neither do we. We stay ahead so you don't have to.",
-                bg: "bg-orange-50",
-                color: "text-orange-600"
-              }
-            ].map((value, i) => (
-              <div key={i} className="group p-10 rounded-[3rem] bg-white border border-gray-100 hover:shadow-2xl hover:border-transparent transition-all duration-500">
-                <div className={`w-16 h-16 rounded-[1.5rem] ${value.bg} ${value.color} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform`}>
-                  <value.icon className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">{value.title}</h3>
-                <p className="text-gray-500 leading-relaxed font-medium">{value.desc}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+            
+            {/* Card 1: Large Image */}
+            <div className="md:col-span-2 row-span-2 relative rounded-[3rem] overflow-hidden group">
+              <img src="assets/about.jpg" alt="Team" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-10">
+                <h3 className="text-3xl font-bold text-white mb-2">Human-Centric Design</h3>
+                <p className="text-white/80 max-w-md">We put people before pixels. Every product is tested by real humans in real scenarios.</p>
               </div>
-            ))}
+            </div>
+
+            {/* Card 2: Stat */}
+            <div className="bg-white rounded-[3rem] p-10 flex flex-col justify-center items-center text-center border border-gray-100 hover:shadow-xl transition-all">
+              <Globe className="w-12 h-12 text-blue-500 mb-6" />
+              <div className="text-5xl font-black text-gray-900 mb-2">12+</div>
+              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">Countries Served</p>
+            </div>
+
+            {/* Card 3: Value */}
+            <div className="bg-brand-orange text-white rounded-[3rem] p-10 flex flex-col justify-between hover:scale-105 transition-transform duration-500">
+              <Zap className="w-12 h-12 text-white/80" />
+              <div>
+                <h3 className="text-2xl font-bold mb-2">Speed Matters</h3>
+                <p className="text-white/80 text-sm leading-relaxed">In a fast world, we ensure your workflow never lags behind.</p>
+              </div>
+            </div>
+
+            {/* Card 4: Minimal Text */}
+            <div className="bg-[#111] text-white rounded-[3rem] p-10 flex flex-col justify-center border border-gray-100">
+              <Award className="w-12 h-12 text-yellow-400 mb-6" />
+              <h3 className="text-xl font-bold mb-2">Award Winning</h3>
+              <p className="text-gray-400 text-sm">Recognized by TechWeekly 2024.</p>
+            </div>
+
+            {/* Card 5: Image */}
+            <div className="md:col-span-2 relative rounded-[3rem] overflow-hidden group">
+              <img src="assets/about/aboutside.png" alt="Innovation" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              <div className="absolute bottom-10 left-10">
+                <span className="px-4 py-2 bg-white rounded-full text-xs font-bold uppercase tracking-widest text-black">Innovation Lab</span>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* 5. Soft Journey Section */}
-      <section className="py-24 lg:py-32 bg-[#111] text-white overflow-hidden rounded-[4rem] mx-4 lg:mx-10 my-10">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="space-y-12">
-              <div className="space-y-4">
-                <span className="text-brand-orange font-bold text-xs uppercase tracking-[0.3em] block">The History</span>
-                <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight">
-                  A decade of <br />evolution.
-                </h2>
-              </div>
-
-              <div className="space-y-12 relative border-l border-white/10 pl-10 ml-4">
-                {[
-                  { year: '2010', title: 'The Garage Days', desc: 'Started with a single mission: Better ink, better results.' },
-                  { year: '2015', title: 'Hardware Revolution', desc: 'Expanded into professional-grade printing equipment.' },
-                  { year: '2020', title: 'Global Reach', desc: 'Launched our international platform serving creators worldwide.' },
-                  { year: '2025', title: 'The Next Chapter', desc: 'Pioneering smart, sustainable workspace solutions.' }
-                ].map((step, i) => (
-                  <div key={i} className="relative group">
-                    <div className="absolute -left-[51px] top-1.5 w-5 h-5 rounded-full bg-white border-4 border-black group-hover:bg-brand-orange transition-colors"></div>
-                    <div className="text-brand-orange font-black text-xl mb-1">{step.year}</div>
-                    <h4 className="text-xl font-bold mb-2">{step.title}</h4>
-                    <p className="text-gray-400 text-sm leading-relaxed max-w-md">{step.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="hidden lg:block">
-              <div className="relative rounded-[3rem] overflow-hidden aspect-[4/5] border border-white/10">
-                <img 
-                  src="assets/about/aboutside.png" 
-                  alt="Our History" 
-                  className="w-full h-full object-cover opacity-80" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-              </div>
-            </div>
-          </div>
+      {/* 4. Timeline - Horizontal Scroll Concept */}
+      <section className="py-32 overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-6 mb-16">
+          <h2 className="text-4xl font-black text-gray-900">Our Timeline</h2>
         </div>
-      </section>
-
-      {/* 6. Soft CTA */}
-      <section className="py-32 text-center">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="max-w-2xl mx-auto">
-            <HeartHandshake className="w-12 h-12 text-brand-orange mx-auto mb-8" />
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-6">
-              Let's create something <br />extraordinary together.
-            </h2>
-            <p className="text-gray-500 font-medium mb-12">
-              Our team is ready to help you find the perfect tools for your next big project. 
-              Join thousands of creators who trust us.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link to="/contact" className="px-10 py-5 bg-black text-white font-bold rounded-full hover:bg-brand-orange transition-all shadow-xl hover:-translate-y-1">
-                Get in Touch
-              </Link>
-              <Link to="/shop" className="px-10 py-5 bg-gray-50 text-gray-900 font-bold rounded-full hover:bg-gray-100 transition-all">
-                Browse Collection
-              </Link>
+        
+        <div className="flex gap-8 px-6 lg:px-20 overflow-x-auto pb-12 no-scrollbar snap-x">
+          {[
+            { year: '2010', title: 'The Spark', desc: 'Founded in a small garage in Seattle.' },
+            { year: '2012', title: 'First Product', desc: 'Launched the Series-X Printer.' },
+            { year: '2015', title: 'Going Global', desc: 'Opened offices in London and Tokyo.' },
+            { year: '2018', title: 'Sustainability', desc: 'Reached 100% recyclable packaging.' },
+            { year: '2021', title: 'Tech Giant', desc: 'Served over 100,000 businesses.' },
+            { year: '2024', title: 'Future Vision', desc: 'Integrating AI into print workflows.' },
+          ].map((item, i) => (
+            <div key={i} className="min-w-[300px] snap-center">
+              <div className="text-6xl font-black text-gray-100 mb-6">{item.year}</div>
+              <div className="h-[2px] w-full bg-gray-100 mb-6 relative">
+                <div className="absolute top-1/2 left-0 -translate-y-1/2 w-3 h-3 rounded-full bg-brand-orange"></div>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
+              <p className="text-gray-500 font-medium">{item.desc}</p>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
       <style jsx global>{`
-        @keyframes fade-in {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
         }
-        @keyframes slide-up {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
         }
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        @keyframes bounce-slow {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(10px); }
-        }
-        .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
-        .animate-slide-up { animation: slide-up 1s ease-out forwards; }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        .animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
-        .delay-100 { animation-delay: 0.1s; }
       `}</style>
     </div>
   )

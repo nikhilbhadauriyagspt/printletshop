@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { useWebsite } from '../contexts/WebsiteContext'
 import { supabase } from '../lib/supabase'
 import { 
   User, 
@@ -17,11 +18,17 @@ import {
   ShieldCheck,
   History,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  Download
 } from 'lucide-react'
+import { useSiteSettings } from '../contexts/SiteSettingsContext'
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable'
 
 export default function Profile() {
   const { user, signOut } = useAuth()
+  const { websiteId } = useWebsite()
+  const { settings } = useSiteSettings()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [updateSuccess, setUpdateSuccess] = useState('')
@@ -50,22 +57,109 @@ export default function Profile() {
       fullName: user.user_metadata?.full_name || '',
       email: user.email || '',
     })
-    fetchOrders()
-  }, [user, navigate])
+    
+    if (websiteId) {
+      fetchOrders()
+    }
+  }, [user, navigate, websiteId])
 
   const fetchOrders = async () => {
-    if (!user) return
+    if (!user || !websiteId) return
     try {
       const { data, error } = await supabase
         .from('orders')
-        .select('*')
+        .select(`
+          *,
+          order_items (
+            *,
+            products (*)
+          )
+        `)
         .eq('user_id', user.id)
+        .eq('website_id', websiteId)
         .order('created_at', { ascending: false })
       if (error) throw error
       setOrders(data || [])
     } catch (err) {
       console.error('Error fetching orders:', err)
     }
+  }
+
+  const downloadInvoice = (order) => {
+    const doc = new jsPDF()
+    const brandName = settings.brand_name || 'Printlet'
+    
+    // Header
+    doc.setFontSize(20)
+    doc.setTextColor(40)
+    doc.text(brandName.toUpperCase(), 14, 22)
+    
+    doc.setFontSize(10)
+    doc.setTextColor(100)
+    doc.text('INVOICE', 196, 22, { align: 'right' })
+    
+    // Line
+    doc.setDrawColor(200)
+    doc.line(14, 28, 196, 28)
+    
+    // Order Info
+    doc.setFontSize(10)
+    doc.setTextColor(40)
+    doc.setFont(undefined, 'bold')
+    doc.text('Order Reference:', 14, 40)
+    doc.setFont(undefined, 'normal')
+    doc.text(`#${order.id.slice(0, 8).toUpperCase()}`, 45, 40)
+    
+    doc.setFont(undefined, 'bold')
+    doc.text('Order Date:', 14, 46)
+    doc.setFont(undefined, 'normal')
+    doc.text(new Date(order.created_at).toLocaleDateString(), 45, 46)
+    
+    // Bill To
+    doc.setFontSize(12)
+    doc.setFont(undefined, 'bold')
+    doc.text('Bill To:', 14, 60)
+    
+    doc.setFontSize(10)
+    doc.setFont(undefined, 'normal')
+    const addr = order.shipping_address || {}
+    doc.text(addr.fullName || '', 14, 66)
+    doc.text(addr.address || '', 14, 71)
+    doc.text(`${addr.city || ''}, ${addr.state || ''} ${addr.zipCode || ''}`, 14, 76)
+    doc.text(addr.country || '', 14, 81)
+    
+    // Items Table
+    const tableRows = (order.order_items || []).map(item => [
+      item.products?.name || 'Workspace Tool',
+      `$${parseFloat(item.price).toFixed(2)}`,
+      item.quantity,
+      `$${(parseFloat(item.price) * item.quantity).toFixed(2)}`
+    ])
+    
+    autoTable(doc, {
+      startY: 90,
+      head: [['Item Description', 'Price', 'Quantity', 'Total']],
+      body: tableRows,
+      theme: 'striped',
+      headStyles: { fillColor: [0, 0, 0] },
+      styles: { fontSize: 9 }
+    })
+    
+    const finalY = doc.lastAutoTable.finalY + 10
+    
+    // Summary
+    doc.setFontSize(10)
+    doc.setFont(undefined, 'bold')
+    doc.text('Grand Total:', 140, finalY)
+    doc.text(`$${parseFloat(order.total_amount).toFixed(2)}`, 196, finalY, { align: 'right' })
+    
+    // Footer
+    doc.setFontSize(8)
+    doc.setTextColor(150)
+    doc.text(`Thank you for choosing ${brandName}.`, 14, finalY + 20)
+    doc.text('For any queries, contact support@printlet.shop', 14, finalY + 25)
+    
+    doc.save(`Invoice-${order.id.slice(0, 8).toUpperCase()}.pdf`)
   }
 
   const handleProfileUpdate = async (e) => {
@@ -350,7 +444,13 @@ export default function Profile() {
                                   {order.payment_method || 'Standard'}
                                 </p>
                               </div>
-                              <div className="flex items-end justify-end">
+                              <div className="flex items-end justify-end gap-4">
+                                <button 
+                                  onClick={() => downloadInvoice(order)}
+                                  className="text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-brand-orange transition-colors flex items-center gap-2"
+                                >
+                                  <Download className="w-3 h-3" /> Invoice
+                                </button>
                                 <Link 
                                   to={`/orders/${order.id}`}
                                   className="text-[10px] font-black text-brand-orange uppercase tracking-widest hover:text-black transition-colors flex items-center gap-2"

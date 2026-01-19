@@ -7,8 +7,8 @@ DECLARE
     r_product record;
     r_category record;
 BEGIN
-    -- 1. Find the website ID for cartrix.shop
-    SELECT id INTO v_website_id FROM public.websites WHERE domain_name ILIKE '%cartrix.shop%' LIMIT 1;
+    -- 1. Find the website ID for printlet.shop
+    SELECT id INTO v_website_id FROM public.websites WHERE domain_name ILIKE '%printlet.shop%' LIMIT 1;
 
     IF v_website_id IS NOT NULL THEN
         
@@ -26,12 +26,12 @@ BEGIN
                 r_product.id,
                 
                 -- Dynamic Title
-                substring(r_product.name || ' - Buy Online at Best Price | Cartrix USA' from 1 for 60),
+                substring(r_product.name || ' - Buy Online at Best Price | Printlet USA' from 1 for 60),
                 
                 -- Dynamic Description (First 150 chars of desc or generic text)
                 COALESCE(
                     substring(r_product.description from 1 for 155), 
-                    'Buy ' || r_product.name || ' at Cartrix. Best prices on ' || COALESCE(r_product.category_name, 'office supplies') || ' with fast shipping across USA.'
+                    'Buy ' || r_product.name || ' at Printlet. Best prices on ' || COALESCE(r_product.category_name, 'office supplies') || ' with fast shipping across USA.'
                 ),
                 
                 -- Dynamic Keywords
@@ -52,7 +52,7 @@ BEGIN
                 r_category.id, -- Storing UUID as text
                 
                 -- Dynamic Title
-                r_category.name || ' - Shop Best ' || r_category.name || ' Online | Cartrix',
+                r_category.name || ' - Shop Best ' || r_category.name || ' Online | Printlet',
                 
                 -- Dynamic Description
                 COALESCE(
@@ -68,6 +68,6 @@ BEGIN
 
         RAISE NOTICE 'Auto-Generated SEO Data for all Products and Categories!';
     ELSE
-        RAISE NOTICE 'Website cartrix.shop not found.';
+        RAISE NOTICE 'Website printlet.shop not found.';
     END IF;
 END $$;

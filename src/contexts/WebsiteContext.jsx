@@ -24,7 +24,7 @@ export function WebsiteProvider({ children }) {
       setWebsites(websitesData || []);
 
       // Hardcoding to website ID 3
-      const websiteIdToSet = 'df707bc1-f8fd-44fc-856b-fa6bb12f41a7';
+      const websiteIdToSet = '3364802d-ad59-4612-b557-bb0fa44ab1c8';
       let selectedWebsite = websitesData?.find(w => w.id === websiteIdToSet);
 
       // Fallback to the first website if website with ID 3 is not found
