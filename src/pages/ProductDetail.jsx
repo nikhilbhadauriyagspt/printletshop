@@ -7,6 +7,7 @@ import { useToast } from '../contexts/ToastContext'
 import { addToRecentlyViewed } from '../utils/recentlyViewed'
 import { formatImageUrl } from '../utils/formatUrl'
 import RecentlyViewed from '../components/RecentlyViewed'
+import SEO from '../components/SEO'
 import {
   ShoppingCart,
   Check,
@@ -145,6 +146,15 @@ export default function ProductDetail() {
 
   return (
     <div className="bg-white min-h-screen font-sans text-gray-800 selection:bg-brand-orange/10 selection:text-brand-orange">
+      <SEO 
+        entityType="product" 
+        entityId={id} 
+        defaultMeta={{ 
+          title: `${product.name} - Modern Workspace`,
+          description: product.description?.substring(0, 160),
+          ogImage: product.image_url
+        }} 
+      />
 
       {/* 1. Header Spacer */}
       <div className="h-20 lg:h-24 bg-white border-b border-gray-50"></div>

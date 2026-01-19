@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import SEO from '../components/SEO'
 import { 
     Printer, 
     Droplet, 
@@ -80,6 +81,15 @@ export default function AllCategories() {
 
     return (
         <div className="bg-white min-h-screen font-sans selection:bg-brand-orange selection:text-white">
+            <SEO 
+                entityType="page" 
+                entityId="categories" 
+                defaultMeta={{ 
+                    title: 'Browse All Categories | Printers, Ink, Toner & Paper',
+                    description: 'Explore our complete range of printing categories. Laser printers, inkjet, toner cartridges, paper, and maintenance kits found in one place.',
+                    keywords: 'printer categories, browse office supplies, toner types, ink varieties'
+                }} 
+            />
             
             {/* Header Section */}
             <section className="pt-24 pb-12 md:pt-32 md:pb-20 bg-gray-50 border-b border-gray-100">

@@ -1,18 +1,4 @@
 User-agent: *
+Allow: /
 
-# Disallow Admin Panel
-Disallow: /admin/
-
-# Disallow Shopping Flow
-Disallow: /cart
-Disallow: /checkout
-Disallow: /order-success
-
-# Disallow User Account
-Disallow: /profile
-Disallow: /orders
-Disallow: /login
-Disallow: /signup
-
-# Sitemap Link
-Sitemap: https://Printilo.shop/sitemap.xml
+Sitemap: https://cartrix.shop/sitemap.xml

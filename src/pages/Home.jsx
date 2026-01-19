@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import HeroSection from '../components/HeroSection'
+import SEO from '../components/SEO'
 import ServiceSection from '../components/ServiceSection'
 import TestimonialSection from '../components/TestimonialSection'
 import RecentlyViewed from '../components/RecentlyViewed'
@@ -110,6 +111,14 @@ export default function Home() {
 
   return (
     <div className="bg-white font-sans text-gray-900 overflow-x-hidden selection:bg-brand-orange selection:text-white">
+      <SEO 
+        entityType="page" 
+        entityId="home" 
+        defaultMeta={{ 
+          title: 'Home - Modern Workspace Solutions',
+          description: 'Premium Printing Solutions for your business.' 
+        }} 
+      />
 
       <HeroSection />
 

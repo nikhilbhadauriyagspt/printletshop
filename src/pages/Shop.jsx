@@ -27,6 +27,7 @@ import { useWishlist } from '../contexts/WishlistContext'
 import { useToast } from '../contexts/ToastContext'
 import { useWebsite } from '../contexts/WebsiteContext'
 import { formatImageUrl } from '../utils/formatUrl'
+import SEO from '../components/SEO'
 
 // Helper function to generate URL-friendly slugs
 const generateSlug = (name) => {
@@ -270,8 +271,33 @@ export default function Shop() {
 
   const hasActiveFilters = selectedCategory !== 'all' || priceRange[1] !== maxPriceLimit || selectedAvailability !== 'all' || searchQuery !== ''
 
+  // Determine current category name for SEO
+  const currentCategory = categories.find(c => c.id === selectedCategory)?.name || 'Office Supplies'
+  const isCategoryPage = selectedCategory !== 'all'
+  
+  const pageTitle = isCategoryPage 
+    ? `Shop ${currentCategory} - Best Deals Online | Cartrix`
+    : 'Shop Premium Office Equipment & Supplies | Cartrix Store'
+    
+  const pageDesc = isCategoryPage
+    ? `Buy high-quality ${currentCategory} at Cartrix. Best prices on top brands with fast shipping.`
+    : 'Browse our extensive catalog of professional printers, scanners, and printing supplies. Guaranteed lowest prices.'
+
+  const pageKeywords = isCategoryPage
+    ? `buy ${currentCategory}, cheap ${currentCategory}, ${currentCategory} deals`
+    : 'online printer shop, buy office electronics, wireless printers for sale'
+
   return (
     <div className="bg-white min-h-screen font-sans text-gray-900 selection:bg-brand-orange selection:text-white">
+      <SEO 
+        entityType="page" 
+        entityId={isCategoryPage ? `shop-${selectedCategory}` : 'shop'} 
+        defaultMeta={{ 
+          title: pageTitle,
+          description: pageDesc,
+          keywords: pageKeywords
+        }} 
+      />
 
       {/* 1. Soft Hero Section */}
       <section className="relative pt-24 pb-12 lg:pt-32 lg:pb-16 bg-[#F9FAFB]">

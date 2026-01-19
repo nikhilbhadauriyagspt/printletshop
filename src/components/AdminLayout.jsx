@@ -21,7 +21,8 @@ import {
   Menu,
   X,
   Bell,
-  ChevronRight
+  ChevronRight,
+  Globe
 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
@@ -78,6 +79,7 @@ export default function AdminLayout({ children }) {
   const navigation = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Brand Setup', path: '/admin/brand', icon: Palette },
+    { name: 'SEO Manager', path: '/admin/seo', icon: Globe },
     { name: 'Inventory', path: '/admin/products', icon: Package },
     { name: 'Categories', path: '/admin/categories', icon: Tag },
     { name: 'Customers', path: '/admin/users', icon: Users },

@@ -38,6 +38,7 @@ import AdminPayments from './pages/admin/AdminPayments'
 import AdminBrandSettings from './pages/admin/AdminBrandSettings'
 import AdminFAQs from './pages/admin/AdminFAQs'
 import AdminPolicies from './pages/admin/AdminPolicies'
+import AdminSEO from './pages/admin/AdminSEO'
 import AllCategories from './pages/AllCategories'
 
 function App() {
@@ -111,6 +112,12 @@ function App() {
               <Route path="/admin/policies" element={
                 <AdminProtectedRoute>
                   <AdminPolicies />
+                </AdminProtectedRoute>
+              } />
+
+              <Route path="/admin/seo" element={
+                <AdminProtectedRoute>
+                  <AdminSEO />
                 </AdminProtectedRoute>
               } />
 
